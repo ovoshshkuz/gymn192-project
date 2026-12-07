@@ -56,12 +56,6 @@
             gap: 0.55rem;
         }
 
-        .nav-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
         .nav-brand {
             font-weight: 700;
             font-size: 0.92rem;
@@ -215,7 +209,7 @@
             }
         }
 
-        /* KPI Grid - 2 columns on phones, 4 on desktop */
+        /* KPI Grid */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -307,7 +301,7 @@
             font-size: 1.02rem;
             font-weight: 700;
             color: var(--primary);
-            margin: 1.25rem 0 0.6rem;
+            margin: 1.35rem 0 0.6rem;
         }
 
         p {
@@ -330,6 +324,243 @@
             color: var(--primary);
             margin-bottom: 0.3rem;
             font-size: 0.94rem;
+        }
+
+        /* Diagram / Scheme Cards */
+        .scheme-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem 1rem;
+            margin: 1.1rem 0 1.35rem;
+        }
+
+        .scheme-caption {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .scheme-caption::before {
+            content: "СХЕМА";
+            font-size: 0.7rem;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.15rem 0.5rem;
+            border-radius: 5px;
+            letter-spacing: 0.04em;
+        }
+
+        .scheme-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.7rem;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        /* Flow Diagram Styling (Рисунок 1 — Логика перехода) */
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .flow-node {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--primary-light);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .flow-node strong {
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .flow-node span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: var(--primary-light);
+            font-weight: 800;
+            font-size: 0.95rem;
+            line-height: 1;
+            padding: 0.1rem 0;
+        }
+
+        @media (min-width: 820px) {
+            .flow-steps {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 0.35rem;
+            }
+            .flow-node {
+                flex: 1;
+            }
+            .flow-arrow {
+                display: flex;
+                align-items: center;
+                padding: 0 0.15rem;
+            }
+            .flow-arrow::before {
+                content: "→";
+            }
+        }
+
+        @media (max-width: 819px) {
+            .flow-arrow::before {
+                content: "↓";
+            }
+        }
+
+        /* Architecture Grid (Рисунок 2 — Общая архитектура) */
+        .arch-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .arch-top {
+            background: linear-gradient(90deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            text-align: center;
+        }
+
+        .arch-top strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .arch-top span {
+            font-size: 0.8rem;
+            color: #dbeafe;
+        }
+
+        .arch-branches {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .arch-branches {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .arch-branch {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .arch-branch h5 {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .arch-branch .proto {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.45rem;
+        }
+
+        .arch-branch p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* Signal Loop (Рисунок 3, 4, 5 — Алгоритмы контуров) */
+        .loop-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .loop-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        @media (min-width: 720px) {
+            .loop-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 0.4rem;
+            }
+        }
+
+        .loop-pill {
+            background: #ffffff;
+            border: 1px solid #93c5fd;
+            border-radius: 8px;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.83rem;
+            flex: 1;
+        }
+
+        .loop-pill strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.84rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .loop-pill.alert-pill {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .loop-pill.alert-pill strong {
+            color: #991b1b;
+        }
+
+        .loop-pill.green-pill {
+            border-color: #5eead4;
+            background: #f0fdfa;
+        }
+
+        .loop-pill.green-pill strong {
+            color: #0f766e;
+        }
+
+        .loop-conn {
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        @media (min-width: 720px) {
+            .loop-conn::before {
+                content: "→";
+            }
+        }
+
+        @media (max-width: 719px) {
+            .loop-conn::before {
+                content: "↓";
+            }
         }
 
         /* Subsystems Cards */
@@ -381,12 +612,12 @@
             margin-bottom: 0.45rem;
         }
 
-        /* BMS Hierarchy */
+        /* BMS Hierarchy (Рисунок 6) */
         .bms-stack {
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
-            margin: 1rem 0;
+            margin: 0.5rem 0;
         }
 
         .bms-level {
@@ -422,7 +653,7 @@
         .lvl-2 { background: #3b82f6; }
         .lvl-1 { background: #0f766e; }
 
-        /* Mobile-Adaptive Tables (Convert wide tables into stacked cards on phones) */
+        /* Mobile-Adaptive Tables */
         .responsive-table {
             width: 100%;
             border-collapse: collapse;
@@ -522,7 +753,7 @@
             }
         }
 
-        /* Chart Containers - Responsive fixed height on mobile so bars remain legible */
+        /* Chart Containers */
         .chart-box {
             position: relative;
             width: 100%;
@@ -555,13 +786,11 @@
 
 <nav>
     <div class="nav-container">
-        <div class="nav-top">
-            <a href="#" class="nav-brand">ГУО «Гимназия № 192 г. Минска» • Проект BMS</a>
-        </div>
+        <a href="#" class="nav-brand">ГУО «Гимназия № 192 г. Минска» • Проект BMS</a>
         <div class="nav-links">
             <a href="#passport">Паспорт</a>
-            <a href="#survey">Опрос</a>
-            <a href="#subsystems">Подсистемы</a>
+            <a href="#survey">Опрос и логика</a>
+            <a href="#subsystems">Подсистемы и схемы</a>
             <a href="#bms">Система BMS</a>
             <a href="#economics">Смета</a>
             <a href="#roadmap">Этапы и риски</a>
@@ -666,7 +895,7 @@
     <section id="survey">
         <div class="section-header">
             <span class="section-num">02</span>
-            <h2>Предпроектное исследование образовательной среды</h2>
+            <h2>Предпроектное исследование и логика перехода</h2>
         </div>
         <p>Для оценки реального состояния микроклимата и безопасности в гимназии № 192 проведён социологический опрос <strong>223 респондентов</strong>: 195 учащихся и 28 педагогических работников. Более половины опрошенных регулярно сталкиваются с духотой на уроках, а свыше 70 % поддерживают внедрение автоматизированного управления микроклиматом и охранными контурами.</p>
 
@@ -722,15 +951,70 @@
                 </tr>
             </tbody>
         </table>
+
+        <!-- Рисунок 1 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 1 — Логика перехода от существующей модели здания к интегрированной системе управления</div>
+            <div class="flow-steps">
+                <div class="flow-node">
+                    <strong>1. Существующее здание</strong>
+                    <span>Децентрализованные сети без единого контура координации</span>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">
+                    <strong>2. Инженерный аудит</strong>
+                    <span>Обследование сетей и расчёт электрических/тепловых нагрузок</span>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">
+                    <strong>3. Монтаж подсистем</strong>
+                    <span>Внедрение света, вентиляции и комплексной безопасности</span>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">
+                    <strong>4. Интеграция в BMS</strong>
+                    <span>Единый мониторинг, аналитика и межсистемные сценарии</span>
+                </div>
+            </div>
+            <p class="scheme-note">Локальные контроллеры сохраняют автономность при сбоях связи и получают общий диспетчерский уровень.</p>
+        </div>
     </section>
 
     <!-- Section 3 -->
     <section id="subsystems">
         <div class="section-header">
             <span class="section-num">03</span>
-            <h2>Архитектура интеллектуальных инженерных подсистем</h2>
+            <h2>Архитектура и схемы интеллектуальных подсистем</h2>
         </div>
-        <p>Переход к модели управляемого здания построен в четыре этапа: фиксация исходного состояния сетей, инструментальный аудит нагрузок, монтаж трёх интеллектуальных подсистем и их программно-аппаратная интеграция на центральном сервере BMS.</p>
+        <p>Модель модернизации объединяет три инженерных направления под единым диспетчерским контролем платформы BMS при сохранении локальной отказоустойчивости каждого контура.</p>
+
+        <!-- Рисунок 2 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 2 — Общая архитектура интегрированной системы управления зданием</div>
+            <div class="arch-box">
+                <div class="arch-top">
+                    <strong>Центральный сервер BMS</strong>
+                    <span>Диспетчеризация, сбор телеметрии, аналитика энергопотребления и межсистемные сценарии</span>
+                </div>
+                <div class="arch-branches">
+                    <div class="arch-branch">
+                        <h5>Освещение</h5>
+                        <div class="proto">Протоколы: DALI-2 / KNX</div>
+                        <p>Датчики присутствия и освещённости, адресные драйверы и LED-панели.</p>
+                    </div>
+                    <div class="arch-branch">
+                        <h5>Вентиляция</h5>
+                        <div class="proto">Протоколы: Modbus / BACnet</div>
+                        <p>Датчики CO₂, температуры и влажности, приточно-вытяжные установки с рекуперацией.</p>
+                    </div>
+                    <div class="arch-branch">
+                        <h5>Безопасность</h5>
+                        <div class="proto">Контуры: CCTV / СКУД / АПС</div>
+                        <p>IP-видеокамеры, контроллеры доступа и автономная пожарная сигнализация.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="cards-3">
             <div class="sub-card">
@@ -765,6 +1049,79 @@
                 </ul>
             </div>
         </div>
+
+        <!-- Рисунок 3 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 3 — Алгоритм управления интеллектуальным освещением</div>
+            <div class="loop-diagram">
+                <div class="loop-row">
+                    <div class="loop-pill">
+                        <strong>Датчик присутствия</strong>
+                        Фиксация наличия людей в классе и на перемене
+                    </div>
+                    <div class="loop-pill">
+                        <strong>Датчик освещённости</strong>
+                        Измерение уровня естественного дневного света
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill green-pill">
+                        <strong>Контроллер DALI-2</strong>
+                        Сценарии «Урок / Перемена / Уборка» и диммирование
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill">
+                        <strong>LED-светильники</strong>
+                        Нормативная яркость при минимальном расходе энергии
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Рисунок 4 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 4 — Принцип управления вентиляцией по концентрации CO₂</div>
+            <div class="loop-diagram">
+                <div class="loop-row">
+                    <div class="loop-pill">
+                        <strong>Учебный кабинет</strong>
+                        Датчики CO₂, температуры и влажности
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill green-pill">
+                        <strong>Контроллер HVAC</strong>
+                        Порог CO₂ 800–1000 ppm и режим пустого класса
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill">
+                        <strong>Приточно-вытяжная установка</strong>
+                        Плавный воздухообмен с рекуперацией тепла зимой
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Рисунок 5 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 5 — Сценарий взаимодействия систем безопасности при тревоге</div>
+            <div class="loop-diagram">
+                <div class="loop-row">
+                    <div class="loop-pill alert-pill">
+                        <strong>Пожарный датчик + АПС</strong>
+                        Автономный контур обнаружения и оповещения
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill">
+                        <strong>Сигнал «Пожар» в BMS</strong>
+                        Передача статуса по сухим контактам или шлюзу
+                    </div>
+                    <div class="loop-conn"></div>
+                    <div class="loop-pill alert-pill">
+                        <strong>Защитный сценарий BMS</strong>
+                        Разблокировка СКУД • Отключение притока • Аварийный свет • Камеры охраны
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Section 4 -->
@@ -773,29 +1130,34 @@
             <span class="section-num">04</span>
             <h2>Центральная система диспетчеризации (BMS) и матрица интеграции</h2>
         </div>
-        <p>Платформа BMS выступает координационным ядром здания, обеспечивая визуализацию параметров, коммерческий и технический учёт ресурсов, регистрацию событий и запуск межсистемных сценариев. Пятиуровневая иерархия гарантирует сохранность базовых функций при временной недоступности верхнего уровня.</p>
+        <p>Платформа BMS выступает координационным ядром здания, обеспечивая визуализацию параметров, учёт энергоресурсов, регистрацию событий и запуск межсистемных сценариев.</p>
 
-        <div class="bms-stack">
-            <div class="bms-level lvl-5">
-                <strong>Уровень 5: АРМ оператора / Панель визуализации</strong>
-                <span>Диспетчерский мониторинг, аналитика энергопотребления, ручное управление</span>
+        <!-- Рисунок 6 из научной работы -->
+        <div class="scheme-card">
+            <div class="scheme-caption">Рисунок 6 — Пятиуровневая иерархия управления интеллектуальной системой здания</div>
+            <div class="bms-stack">
+                <div class="bms-level lvl-5">
+                    <strong>Уровень 5: АРМ оператора / Панель визуализации</strong>
+                    <span>Диспетчерский мониторинг, аналитика энергопотребления, ручное управление</span>
+                </div>
+                <div class="bms-level lvl-4">
+                    <strong>Уровень 4: Центральный сервер BMS</strong>
+                    <span>Единая база данных, логика межсистемных сценариев, архивирование событий</span>
+                </div>
+                <div class="bms-level lvl-3">
+                    <strong>Уровень 3: Этажные сети и интерфейсные шлюзы</strong>
+                    <span>Протоколы обмена данными: KNX, BACnet, Modbus, TCP/IP (ONVIF)</span>
+                </div>
+                <div class="bms-level lvl-2">
+                    <strong>Уровень 2: Локальные контроллеры подсистем</strong>
+                    <span>Автономное управление контурами (DALI-2, приточные установки HVAC, СКУД, АПС)</span>
+                </div>
+                <div class="bms-level lvl-1">
+                    <strong>Уровень 1: Полевой уровень (датчики и приводы)</strong>
+                    <span>Датчики CO₂, присутствия, освещённости, температуры, клапаны, LED-панели</span>
+                </div>
             </div>
-            <div class="bms-level lvl-4">
-                <strong>Уровень 4: Центральный сервер BMS</strong>
-                <span>Единая база данных, логика межсистемных сценариев, архивирование событий</span>
-            </div>
-            <div class="bms-level lvl-3">
-                <strong>Уровень 3: Этажные сети и интерфейсные шлюзы</strong>
-                <span>Протоколы обмена данными: KNX, BACnet, Modbus, TCP/IP (ONVIF)</span>
-            </div>
-            <div class="bms-level lvl-2">
-                <strong>Уровень 2: Локальные контроллеры подсистем</strong>
-                <span>Автономное управление контурами (DALI-2, приточные установки HVAC, СКУД, АПС)</span>
-            </div>
-            <div class="bms-level lvl-1">
-                <strong>Уровень 1: Полевой уровень (датчики и приводы)</strong>
-                <span>Датчики CO₂, присутствия, освещённости, температуры, клапаны, LED-панели</span>
-            </div>
+            <p class="scheme-note">При временном отказе сервера уровней 4–5 контроллеры уровней 1–2 поддерживают базовую работу систем в автономном режиме.</p>
         </div>
 
         <h3>Матрица информационной интеграции подсистем</h3>
