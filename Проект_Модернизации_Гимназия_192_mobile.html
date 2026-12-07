@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Модернизация инженерной инфраструктуры — ГУО «Гимназия № 192 г. Минска»</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #0f766e;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.58;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Mobile-First Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem 0.55rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--primary);
+            text-decoration: none;
+            line-height: 1.25;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            white-space: nowrap;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        @media (min-width: 820px) {
+            .nav-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.85rem 1.5rem;
+            }
+            .nav-links {
+                padding-bottom: 0;
+            }
+            .nav-links a {
+                background: transparent;
+                padding: 0.35rem 0.65rem;
+            }
+            .nav-links a:hover {
+                background: #eff6ff;
+                color: var(--primary);
+            }
+        }
+
+        /* Hero Section */
+        header.hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 2.25rem 1rem 3.5rem;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            color: #dbeafe;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.32rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.42rem, 4.8vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.24;
+            max-width: 900px;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            color: #e2e8f0;
+            max-width: 820px;
+            margin-bottom: 1.4rem;
+        }
+
+        .meta-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            background: rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 0.86rem;
+        }
+
+        .meta-item span {
+            display: block;
+            color: #93c5fd;
+            font-size: 0.73rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.12rem;
+        }
+
+        @media (min-width: 640px) {
+            header.hero {
+                padding: 3.2rem 1.5rem 4.2rem;
+            }
+            .meta-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 1.15rem 1.25rem;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .meta-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1120px;
+            margin: -1.85rem auto 2.5rem;
+            padding: 0 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            main {
+                margin: -2.2rem auto 3rem;
+                padding: 0 1.5rem;
+            }
+        }
+
+        /* KPI Grid - 2 columns on phones, 4 on desktop */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary-light);
+            border-radius: 12px;
+            padding: 1rem 0.9rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-value {
+            font-size: clamp(1.25rem, 4.5vw, 1.65rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                margin-bottom: 2.2rem;
+            }
+            .kpi-card {
+                padding: 1.35rem 1.25rem;
+                border-top-width: 4px;
+            }
+            .kpi-label {
+                font-size: 0.88rem;
+            }
+        }
+
+        /* Sections */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            scroll-margin-top: 6.2rem;
+        }
+
+        @media (min-width: 640px) {
+            section {
+                padding: 2rem;
+                margin-bottom: 2rem;
+                scroll-margin-top: 4.5rem;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.65rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .section-num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: clamp(1.15rem, 3.8vw, 1.38rem);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1.25rem 0 0.6rem;
+        }
+
+        p {
+            font-size: 0.95rem;
+            margin-bottom: 0.95rem;
+            color: #1e293b;
+        }
+
+        .callout {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 0.95rem 1rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.1rem 0;
+            font-size: 0.92rem;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 0.94rem;
+        }
+
+        /* Subsystems Cards */
+        .cards-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.95rem;
+            margin-top: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .cards-3 {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        .sub-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.15rem 1rem;
+            background: #f8fafc;
+        }
+
+        .sub-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            background: #dbeafe;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-card h4 {
+            font-size: 1.02rem;
+            margin-bottom: 0.55rem;
+            color: var(--text-main);
+        }
+
+        .sub-card ul {
+            padding-left: 1.1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .sub-card li {
+            margin-bottom: 0.45rem;
+        }
+
+        /* BMS Hierarchy */
+        .bms-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin: 1rem 0;
+        }
+
+        .bms-level {
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        @media (min-width: 768px) {
+            .bms-level {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.95rem 1.25rem;
+            }
+        }
+
+        .bms-level strong {
+            font-size: 0.92rem;
+        }
+
+        .bms-level span {
+            font-size: 0.83rem;
+            color: #e0f2fe;
+        }
+
+        .lvl-5 { background: #1e3a8a; }
+        .lvl-4 { background: #1d4ed8; }
+        .lvl-3 { background: #2563eb; }
+        .lvl-2 { background: #3b82f6; }
+        .lvl-1 { background: #0f766e; }
+
+        /* Mobile-Adaptive Tables (Convert wide tables into stacked cards on phones) */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin: 0.75rem 0;
+        }
+
+        @media (max-width: 767px) {
+            .responsive-table thead {
+                display: none;
+            }
+
+            .responsive-table,
+            .responsive-table tbody,
+            .responsive-table tr,
+            .responsive-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .responsive-table tr {
+                background: #ffffff;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 0.75rem 0.9rem;
+                margin-bottom: 0.75rem;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+            }
+
+            .responsive-table tr.total-row {
+                background: #eff6ff;
+                border-color: #93c5fd;
+            }
+
+            .responsive-table td {
+                padding: 0.35rem 0;
+                border-bottom: 1px dashed #e2e8f0;
+                text-align: left !important;
+                white-space: normal !important;
+                font-size: 0.88rem;
+            }
+
+            .responsive-table td:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .responsive-table td:first-child {
+                font-weight: 700;
+                color: var(--primary);
+                font-size: 0.94rem;
+                padding-top: 0;
+                border-bottom: 1px solid var(--border);
+                margin-bottom: 0.25rem;
+            }
+
+            .responsive-table td[data-label]::before {
+                content: attr(data-label) ": ";
+                font-weight: 600;
+                color: var(--text-muted);
+                font-size: 0.82rem;
+            }
+
+            .responsive-table td:first-child::before {
+                content: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .responsive-table th {
+                background: var(--primary);
+                color: #ffffff;
+                text-align: left;
+                padding: 0.75rem 0.9rem;
+                font-weight: 600;
+            }
+
+            .responsive-table td {
+                padding: 0.72rem 0.9rem;
+                border-bottom: 1px solid var(--border);
+                vertical-align: top;
+            }
+
+            .responsive-table tr:nth-child(even) td {
+                background: #f8fafc;
+            }
+
+            .responsive-table tr.total-row td {
+                background: #e2e8f0;
+                font-weight: 700;
+                color: var(--text-main);
+            }
+
+            .num-col {
+                text-align: right;
+                white-space: nowrap;
+            }
+        }
+
+        /* Chart Containers - Responsive fixed height on mobile so bars remain legible */
+        .chart-box {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            margin: 1rem auto 1.25rem;
+            padding: 0.75rem 0.5rem;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .chart-box {
+                height: 360px;
+                padding: 1rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="nav-top">
+            <a href="#" class="nav-brand">ГУО «Гимназия № 192 г. Минска» • Проект BMS</a>
+        </div>
+        <div class="nav-links">
+            <a href="#passport">Паспорт</a>
+            <a href="#survey">Опрос</a>
+            <a href="#subsystems">Подсистемы</a>
+            <a href="#bms">Система BMS</a>
+            <a href="#economics">Смета</a>
+            <a href="#roadmap">Этапы и риски</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">Инженерно-технический проект • 2026</div>
+        <h1>Модернизация инженерной инфраструктуры здания на основе интеллектуальных систем управления (BMS)</h1>
+        <p>Комплексная интеграция адаптивного освещения (DALI-2), приточно-вытяжной вентиляции с рекуперацией тепла (HVAC) и контуров безопасности в единую платформу диспетчеризации без перестройки несущих конструкций.</p>
+        <div class="meta-bar">
+            <div class="meta-item">
+                <span>Объект исследования</span>
+                ГУО «Гимназия № 192 г. Минска» (ул. Космонавтов, 13/2)
+            </div>
+            <div class="meta-item">
+                <span>Авторы-разработчики</span>
+                Кузьмин Владислав, Статкевич Анна (11 «А» класс)
+            </div>
+            <div class="meta-item">
+                <span>Научный руководитель</span>
+                Гурская Ольга Владимировна, учитель математики
+            </div>
+            <div class="meta-item">
+                <span>Нормативная база</span>
+                ISO 16484-1:2024, ISO 50001:2018, IEC 62386, ВОЗ
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- KPI Strip -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-value">10 161 м²</div>
+            <div class="kpi-label">Площадь 3-этажного корпуса (1989 г. постройки)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">0 %</div>
+            <div class="kpi-label">Перестройка несущих конструкций здания</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">до 50 %</div>
+            <div class="kpi-label">Экономия электроэнергии на освещение</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">1 031 318 руб.</div>
+            <div class="kpi-label">Сводный объём капитальных вложений</div>
+        </div>
+    </div>
+
+    <!-- Section 1 -->
+    <section id="passport">
+        <div class="section-header">
+            <span class="section-num">01</span>
+            <h2>Паспорт проекта и актуальность модернизации</h2>
+        </div>
+        <p>Проект направлен на комплексное техническое переоснащение инженерной инфраструктуры действующего учреждения образования — ГУО «Гимназия № 192 г. Минска» — путём объединения систем освещения, вентиляции и безопасности в единую платформу диспетчеризации Building Management System (BMS). Учебный корпус работает в переменном режиме: заполняемость кабинетов меняется каждые 45 минут, а потребность в свете и свежем воздухе зависит от расписания занятий и естественной инсоляции.</p>
+        <p>Большинство школьных зданий типовой застройки конца 1980-х годов эксплуатируются более 35 лет с децентрализованными контурами: свет управляется вручную, вентиляция работает без рекуперации тепла, а пожарная сигнализация и контроль доступа не связаны в единое информационное пространство.</p>
+
+        <div class="callout">
+            <div class="callout-title">Ключевой инженерный принцип</div>
+            Глубокая технологическая модернизация выполняется без вмешательства в несущий строительный остов здания (0 % перестройки конструкций). Локальные подсистемы сохраняют автономность при сбоях связи, но получают общий уровень BMS для сквозной координации и энергоменеджмента по стандарту ISO 16484-1:2024.
+        </div>
+
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th style="width: 32%;">Параметр объекта</th>
+                    <th>Техническое описание и проектный статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Наименование объекта</td>
+                    <td data-label="Описание">Государственное учреждение образования «Гимназия № 192 г. Минска»</td>
+                </tr>
+                <tr>
+                    <td>Адрес расположения</td>
+                    <td data-label="Описание">220025, Республика Беларусь, г. Минск, Московский район, ул. Космонавтов, 13/2</td>
+                </tr>
+                <tr>
+                    <td>Год постройки и этажность</td>
+                    <td data-label="Описание">1989 год, 3 этажа, железобетонный каркас, общая площадь около 10 161 м²</td>
+                </tr>
+                <tr>
+                    <td>Исходное состояние сетей</td>
+                    <td data-label="Описание">Ручное групповое освещение без диммирования; естественная вытяжка без рекуперации; автономные АПС, СКУД и CCTV</td>
+                </tr>
+                <tr>
+                    <td>Модернизируемые контуры</td>
+                    <td data-label="Описание">Освещение (DALI-2 / KNX), адаптивная вентиляция (HVAC по CO₂), интегрированная безопасность и сервер BMS</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="survey">
+        <div class="section-header">
+            <span class="section-num">02</span>
+            <h2>Предпроектное исследование образовательной среды</h2>
+        </div>
+        <p>Для оценки реального состояния микроклимата и безопасности в гимназии № 192 проведён социологический опрос <strong>223 респондентов</strong>: 195 учащихся и 28 педагогических работников. Более половины опрошенных регулярно сталкиваются с духотой на уроках, а свыше 70 % поддерживают внедрение автоматизированного управления микроклиматом и охранными контурами.</p>
+
+        <div class="chart-box">
+            <canvas id="surveyChart"></canvas>
+        </div>
+
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Оцениваемый параметр среды</th>
+                    <th class="num-col">Учащиеся (n = 195)</th>
+                    <th class="num-col">Педагоги (n = 28)</th>
+                    <th>Инженерный вывод</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Регулярная духота на уроках («очень часто»)</td>
+                    <td class="num-col" data-label="Учащиеся">50,3 %</td>
+                    <td class="num-col" data-label="Педагоги">53,6 %</td>
+                    <td data-label="Вывод">Критическая потребность в вентиляции по датчикам CO₂</td>
+                </tr>
+                <tr>
+                    <td>Эпизодическая духота («иногда»)</td>
+                    <td class="num-col" data-label="Учащиеся">34,9 %</td>
+                    <td class="num-col" data-label="Педагоги">32,1 %</td>
+                    <td data-label="Вывод">Свыше 85 % участников отмечают дефицит воздухообмена</td>
+                </tr>
+                <tr>
+                    <td>Критическая важность качества воздуха</td>
+                    <td class="num-col" data-label="Учащиеся">69,7 %</td>
+                    <td class="num-col" data-label="Педагоги">71,4 %</td>
+                    <td data-label="Вывод">Высокий запрос на соблюдение норм ВОЗ в классах</td>
+                </tr>
+                <tr>
+                    <td>Важность современных технологий безопасности</td>
+                    <td class="num-col" data-label="Учащиеся">74,9 %</td>
+                    <td class="num-col" data-label="Педагоги">78,6 %</td>
+                    <td data-label="Вывод">Необходимость интеграции СКУД, CCTV и АПС</td>
+                </tr>
+                <tr>
+                    <td>Оценка полезности умных систем безопасности</td>
+                    <td class="num-col" data-label="Учащиеся">68,2 %</td>
+                    <td class="num-col" data-label="Педагоги">67,9 %</td>
+                    <td data-label="Вывод">Поддержка автоматических сценариев при тревоге</td>
+                </tr>
+                <tr>
+                    <td>Поддержка автоматизации света и климата</td>
+                    <td class="num-col" data-label="Учащиеся">69,7 %</td>
+                    <td class="num-col" data-label="Педагоги">71,4 %</td>
+                    <td data-label="Вывод">Готовность коллектива к внедрению систем BMS</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="subsystems">
+        <div class="section-header">
+            <span class="section-num">03</span>
+            <h2>Архитектура интеллектуальных инженерных подсистем</h2>
+        </div>
+        <p>Переход к модели управляемого здания построен в четыре этапа: фиксация исходного состояния сетей, инструментальный аудит нагрузок, монтаж трёх интеллектуальных подсистем и их программно-аппаратная интеграция на центральном сервере BMS.</p>
+
+        <div class="cards-3">
+            <div class="sub-card">
+                <span class="sub-tag">Подсистема 01 • IEC 62386</span>
+                <h4>Интеллектуальное освещение DALI-2</h4>
+                <ul>
+                    <li><strong>Оснащение кабинета:</strong> 4 LED-панели (36–40 Вт) и комбинированный датчик присутствия и освещённости.</li>
+                    <li><strong>Позонное диммирование:</strong> плавное снижение яркости у оконного ряда при достаточном дневном свете.</li>
+                    <li><strong>Сценарии работы:</strong> «Урок», «Перемена», «Уборка» и полное отключение света в пустых классах.</li>
+                    <li><strong>Пилот 1-го этажа:</strong> 343 светильника и 113 датчиков в 5 зонах DALI; экономия электроэнергии до 40–50 %.</li>
+                </ul>
+            </div>
+
+            <div class="sub-card">
+                <span class="sub-tag">Подсистема 02 • Микроклимат</span>
+                <h4>Адаптивная вентиляция HVAC по CO₂</h4>
+                <ul>
+                    <li><strong>Пороговое управление:</strong> автоматическое увеличение воздухообмена при росте CO₂ выше 800–1000 ppm (нормы ВОЗ).</li>
+                    <li><strong>Рекуперация тепла:</strong> подогрев приточного воздуха за счёт вытяжного без сквозняков и теплопотерь зимой.</li>
+                    <li><strong>Режим пустого класса:</strong> снижение оборотов вентиляторов при падении концентрации CO₂ после уроков.</li>
+                </ul>
+            </div>
+
+            <div class="sub-card">
+                <span class="sub-tag">Подсистема 03 • Безопасность</span>
+                <h4>Интеграция АПС, СКУД и CCTV</h4>
+                <ul>
+                    <li><strong>Автономность АПС:</strong> пожарная сигнализация работает независимо от сервера BMS и передаёт в него статусный сигнал.</li>
+                    <li><strong>Разблокировка СКУД:</strong> мгновенное открытие эвакуационных выходов при пожаре.</li>
+                    <li><strong>Блокировка вентиляции:</strong> остановка притока воздуха в зону задымления.</li>
+                    <li><strong>Аварийный свет и видео:</strong> включение эвакуационной подсветки и вывод тревожных камер на пост охраны.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="bms">
+        <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>Центральная система диспетчеризации (BMS) и матрица интеграции</h2>
+        </div>
+        <p>Платформа BMS выступает координационным ядром здания, обеспечивая визуализацию параметров, коммерческий и технический учёт ресурсов, регистрацию событий и запуск межсистемных сценариев. Пятиуровневая иерархия гарантирует сохранность базовых функций при временной недоступности верхнего уровня.</p>
+
+        <div class="bms-stack">
+            <div class="bms-level lvl-5">
+                <strong>Уровень 5: АРМ оператора / Панель визуализации</strong>
+                <span>Диспетчерский мониторинг, аналитика энергопотребления, ручное управление</span>
+            </div>
+            <div class="bms-level lvl-4">
+                <strong>Уровень 4: Центральный сервер BMS</strong>
+                <span>Единая база данных, логика межсистемных сценариев, архивирование событий</span>
+            </div>
+            <div class="bms-level lvl-3">
+                <strong>Уровень 3: Этажные сети и интерфейсные шлюзы</strong>
+                <span>Протоколы обмена данными: KNX, BACnet, Modbus, TCP/IP (ONVIF)</span>
+            </div>
+            <div class="bms-level lvl-2">
+                <strong>Уровень 2: Локальные контроллеры подсистем</strong>
+                <span>Автономное управление контурами (DALI-2, приточные установки HVAC, СКУД, АПС)</span>
+            </div>
+            <div class="bms-level lvl-1">
+                <strong>Уровень 1: Полевой уровень (датчики и приводы)</strong>
+                <span>Датчики CO₂, присутствия, освещённости, температуры, клапаны, LED-панели</span>
+            </div>
+        </div>
+
+        <h3>Матрица информационной интеграции подсистем</h3>
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Подсистема</th>
+                    <th>Протокол</th>
+                    <th>Интерфейс</th>
+                    <th>Данные в BMS</th>
+                    <th>Управление из BMS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Освещение</td>
+                    <td data-label="Протокол">DALI / DALI-2, KNX</td>
+                    <td data-label="Интерфейс">DALI / KNX TP</td>
+                    <td data-label="Данные в BMS">Статус групп, наработка, аварии драйверов</td>
+                    <td data-label="Управление">Сценарии («Урок/Перемена»), яркость</td>
+                </tr>
+                <tr>
+                    <td>Вентиляция</td>
+                    <td data-label="Протокол">BACnet / Modbus</td>
+                    <td data-label="Интерфейс">IP / RS-485</td>
+                    <td data-label="Данные в BMS">CO₂ (ppm), температура, влажность, фильтры</td>
+                    <td data-label="Управление">Скорость вентиляторов, расписание</td>
+                </tr>
+                <tr>
+                    <td>СКУД</td>
+                    <td data-label="Протокол">TCP/IP</td>
+                    <td data-label="Интерфейс">Ethernet (VLAN)</td>
+                    <td data-label="Данные в BMS">События прохода, статус дверей и турникетов</td>
+                    <td data-label="Управление">Разблокировка выходов при тревоге</td>
+                </tr>
+                <tr>
+                    <td>Видеонаблюдение</td>
+                    <td data-label="Протокол">IP (ONVIF)</td>
+                    <td data-label="Интерфейс">Ethernet (PoE)</td>
+                    <td data-label="Данные в BMS">Статус камер и видеоархива NVR</td>
+                    <td data-label="Управление">Вывод тревожного видео на пульт охраны</td>
+                </tr>
+                <tr>
+                    <td>Пожарная система</td>
+                    <td data-label="Протокол">Специализир.</td>
+                    <td data-label="Интерфейс">Сухие контакты / шлюз</td>
+                    <td data-label="Данные в BMS">Сигналы «Пожар», «Неисправность»</td>
+                    <td data-label="Управление">Только приём статуса и смежные сценарии</td>
+                </tr>
+                <tr>
+                    <td>Энергомониторинг</td>
+                    <td data-label="Протокол">Modbus RTU / TCP</td>
+                    <td data-label="Интерфейс">RS-485 / IP</td>
+                    <td data-label="Данные в BMS">Мощность, расход кВт·ч и Гкал</td>
+                    <td data-label="Управление">Сбор телеметрии, аналитика экономии</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="economics">
+        <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>Технико-экономическая оценка и сводная спецификация</h2>
+        </div>
+        <p>Общий объём капитальных вложений (CAPEX) по проекту составляет <strong>1 031 318,27 бел. руб.</strong> На закупку оборудования приходится 67,59 % бюджета (697 102,67 руб.), на строительно-монтажные и пусконаладочные работы — 22,31 % (230 043,88 руб.), на прочие расходы и резерв — 10,10 % (104 171,72 руб.). Ориентировочный срок окупаемости оценивается в <strong>10–12 лет</strong>.</p>
+
+        <div class="chart-box">
+            <canvas id="capexChart"></canvas>
+        </div>
+
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Статья затрат / Подсистема</th>
+                    <th>Основные элементы спецификации</th>
+                    <th class="num-col">Стоимость, руб.</th>
+                    <th class="num-col">Доля, %</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Интеллектуальное освещение</td>
+                    <td data-label="Спецификация">LED-панели (36–40 Вт), датчики присутствия и освещённости, контроллеры DALI, шлюзы KNX/DALI (Arlight, HDL, Zennio)</td>
+                    <td class="num-col" data-label="Стоимость">314 392,70</td>
+                    <td class="num-col" data-label="Доля">30,48 %</td>
+                </tr>
+                <tr>
+                    <td>2. Интеллектуальная вентиляция</td>
+                    <td data-label="Спецификация">Приточно-вытяжные установки с рекуперацией тепла, датчики CO₂, температуры и влажности, контроллеры HVAC</td>
+                    <td class="num-col" data-label="Стоимость">236 020,80</td>
+                    <td class="num-col" data-label="Доля">22,89 %</td>
+                </tr>
+                <tr>
+                    <td>3. Интегрированная безопасность</td>
+                    <td data-label="Спецификация">IP-видеокамеры, видеорегистраторы NVR, считыватели и контроллеры СКУД, адресные извещатели и панели АПС</td>
+                    <td class="num-col" data-label="Стоимость">125 493,20</td>
+                    <td class="num-col" data-label="Доля">12,17 %</td>
+                </tr>
+                <tr>
+                    <td>4. Центральная система BMS</td>
+                    <td data-label="Спецификация">Центральный сервер BMS, интерфейсные шлюзы, панели оператора, ИБП, управляемые коммутаторы, серверные шкафы</td>
+                    <td class="num-col" data-label="Стоимость">21 195,97</td>
+                    <td class="num-col" data-label="Доля">2,06 %</td>
+                </tr>
+                <tr>
+                    <td>5. Монтажные и наладочные работы</td>
+                    <td data-label="Спецификация">Электромонтажные работы, прокладка кабельных трасс, пусконаладка и программирование контроллеров</td>
+                    <td class="num-col" data-label="Стоимость">230 043,88</td>
+                    <td class="num-col" data-label="Доля">22,31 %</td>
+                </tr>
+                <tr>
+                    <td>6. Прочие сопутствующие затраты</td>
+                    <td data-label="Спецификация">Расходные монтажные материалы, крепёж и маркировка трасс</td>
+                    <td class="num-col" data-label="Стоимость">30 000,00</td>
+                    <td class="num-col" data-label="Доля">2,91 %</td>
+                </tr>
+                <tr>
+                    <td>7. Резерв на непредвиденные расходы</td>
+                    <td data-label="Спецификация">Резервирование средств на корректировку трассировки при вскрытии конструкций</td>
+                    <td class="num-col" data-label="Стоимость">74 171,72</td>
+                    <td class="num-col" data-label="Доля">7,19 %</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Итого по проекту (CAPEX)</td>
+                    <td data-label="Состав">Полный комплекс оборудования, СМР и ПНР</td>
+                    <td class="num-col" data-label="Общая сумма">1 031 318,27</td>
+                    <td class="num-col" data-label="Итого доля">100,00 %</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="roadmap">
+        <div class="section-header">
+            <span class="section-num">06</span>
+            <h2>Этапы реализации и управление рисками</h2>
+        </div>
+        <p>Для исключения срыва учебного процесса проект предусматривает пилотное внедрение на одном этаже/крыле с проведением основных монтажных работ в период школьных каникул.</p>
+
+        <h3>Последовательность внедрения</h3>
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th style="width: 14%;">Этап</th>
+                    <th style="width: 30%;">Наименование этапа</th>
+                    <th>Содержание работ и контрольный результат</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Этап 1</td>
+                    <td data-label="Наименование">Инженерный аудит</td>
+                    <td data-label="Содержание">Инструментальные замеры электрических и тепловых нагрузок, обследование шахт, составление матрицы BMS.</td>
+                </tr>
+                <tr>
+                    <td>Этап 2</td>
+                    <td data-label="Наименование">Рабочее проектирование</td>
+                    <td data-label="Содержание">Выпуск рабочей документации и стендовая проверка совместимости протоколов DALI-2 / KNX / BACnet до закупки.</td>
+                </tr>
+                <tr>
+                    <td>Этап 3</td>
+                    <td data-label="Наименование">Поставка и монтаж (в каникулы)</td>
+                    <td data-label="Содержание">Позонная прокладка трасс и воздуховодов без остановки занятий; установка светильников, датчиков и щитов.</td>
+                </tr>
+                <tr>
+                    <td>Этап 4</td>
+                    <td data-label="Наименование">Пусконаладка (ПНР)</td>
+                    <td data-label="Содержание">Программирование контроллеров, настройка сценариев «Урок/Перемена/Пожар», тестирование выделенной подсети.</td>
+                </tr>
+                <tr>
+                    <td>Этап 5</td>
+                    <td data-label="Наименование">Обучение и ввод в эксплуатацию</td>
+                    <td data-label="Содержание">Инструктаж персонала гимназии, передача исполнительной документации и запуск сервисного сопровождения.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Ключевые риски и меры минимизации</h3>
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Фактор риска</th>
+                    <th>Вероятные последствия</th>
+                    <th>Мероприятия по снижению риска</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Срыв учебного процесса</td>
+                    <td data-label="Последствия">Нарушение расписания занятий при СМР</td>
+                    <td data-label="Меры">Поэтапный монтаж по изолированным зонам и проведение шумных работ в период каникул.</td>
+                </tr>
+                <tr>
+                    <td>Несовместимость оборудования</td>
+                    <td data-label="Последствия">Сбои обмена данными между подсистемами</td>
+                    <td data-label="Меры">Применение открытых протоколов (DALI-2, KNX, BACnet) и стендовая проверка до закупки.</td>
+                </tr>
+                <tr>
+                    <td>Ошибки проектирования</td>
+                    <td data-label="Последствия">Рост сметы при прокладке трасс в корпусе 1989 г.</td>
+                    <td data-label="Меры">Предварительный аудит сетей и резерв на непредвиденные расходы (74 171,72 руб.).</td>
+                </tr>
+                <tr>
+                    <td>Нехватка квалификации персонала</td>
+                    <td data-label="Последствия">Ошибки настройки, перевод систем в ручной режим</td>
+                    <td data-label="Меры">Обучение сотрудников, регламенты АРМ и сервисный договор с подрядчиком.</td>
+                </tr>
+                <tr>
+                    <td>Киберугрозы и сбои сети</td>
+                    <td data-label="Последствия">Нарушение штатной работы систем здания</td>
+                    <td data-label="Меры">Выделенная подсеть (VLAN для BMS), разграничение прав доступа и установка ИБП.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    Государственное учреждение образования «Гимназия № 192 г. Минска» • Инженерно-технический проект модернизации инфраструктуры (2026)
+</footer>
+
+<script>
+    const isMobile = window.innerWidth < 640;
+
+    // Survey Chart
+    const surveyCtx = document.getElementById('surveyChart').getContext('2d');
+    new Chart(surveyCtx, {
+        type: 'bar',
+        data: {
+            labels: isMobile ? [
+                ['Духота', 'в классах'],
+                ['Важность', 'воздуха'],
+                ['Важность', 'охраны'],
+                ['Полезность', 'систем'],
+                ['Поддержка', 'BMS']
+            ] : [
+                'Регулярная духота в классах',
+                'Важность качества воздуха',
+                'Важность технологий безопасности',
+                'Полезность систем безопасности',
+                'Поддержка автоматизации среды'
+            ],
+            datasets: [
+                {
+                    label: 'Учащиеся (n = 195), %',
+                    data: [50.3, 69.7, 74.9, 68.2, 69.7],
+                    backgroundColor: '#1e3a8a',
+                    borderRadius: 5
+                },
+                {
+                    label: 'Педагоги (n = 28), %',
+                    data: [53.6, 71.4, 78.6, 67.9, 71.4],
+                    backgroundColor: '#0f766e',
+                    borderRadius: 5
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Результаты опроса участников (%)',
+                    font: { size: isMobile ? 13 : 14, weight: 'bold' },
+                    color: '#0f172a'
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        font: { size: isMobile ? 11 : 12 }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        font: { size: isMobile ? 10 : 12 },
+                        maxRotation: 0
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        font: { size: isMobile ? 10 : 12 },
+                        callback: value => value + '%'
+                    }
+                }
+            }
+        }
+    });
+
+    // CAPEX Chart
+    const capexCtx = document.getElementById('capexChart').getContext('2d');
+    new Chart(capexCtx, {
+        type: 'bar',
+        data: {
+            labels: isMobile ? [
+                'Освещение',
+                'Вентиляция',
+                'Монтаж и ПНР',
+                'Безопасность',
+                'Резерв',
+                'Прочие',
+                'Сервер BMS'
+            ] : [
+                'Освещение (DALI-2)',
+                'Вентиляция (HVAC)',
+                'Монтаж и ПНР',
+                'Безопасность (АПС/СКУД/CCTV)',
+                'Резерв расходов',
+                'Прочие затраты',
+                'Центральная BMS'
+            ],
+            datasets: [{
+                label: 'Затраты, бел. руб.',
+                data: [314392.70, 236020.80, 230043.88, 125493.20, 74171.72, 30000.00, 21195.97],
+                backgroundColor: [
+                    '#1e3a8a',
+                    '#1d4ed8',
+                    '#2563eb',
+                    '#3b82f6',
+                    '#64748b',
+                    '#94a3b8',
+                    '#0f766e'
+                ],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Структура вложений (1 031 318,27 руб.)',
+                    font: { size: isMobile ? 13 : 14, weight: 'bold' },
+                    color: '#0f172a'
+                },
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        font: { size: isMobile ? 10 : 12 },
+                        callback: value => isMobile ? (value / 1000) + 'k' : value.toLocaleString('ru-RU')
+                    }
+                },
+                y: {
+                    ticks: {
+                        font: { size: isMobile ? 11 : 12 }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
